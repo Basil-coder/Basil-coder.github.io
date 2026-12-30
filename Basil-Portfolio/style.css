@@ -73,3 +73,30 @@ dl{grid-template-columns:1fr;gap:9px}dd{margin-bottom:12px}
 .actions .button{padding:0 14px;font-size:14px}.actions{gap:10px}
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none}}
+
+/* Project lab cards */
+.project{background:#111416;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .25s;min-width:0}
+.project:hover,.project:focus-within{border-color:var(--tone)}
+.art{color:var(--tone);background:radial-gradient(#fff1 1px,transparent 1px) center/15px 15px,radial-gradient(ellipse at center,color-mix(in srgb,currentColor 12%,transparent),transparent 70%),#0e1113;border-bottom:1px solid var(--line)}
+.art svg{display:block;width:100%;filter:drop-shadow(0 0 6px color-mix(in srgb,currentColor 26%,transparent))}
+.info{display:flex;flex-direction:column;flex:1;padding:23px 22px 0}
+.info h3{margin:10px 0}
+.cards .info small{margin:0;color:var(--tone);line-height:1.5;letter-spacing:1.1px}
+.cards .info>a{margin-top:0;display:flex;justify-content:space-between;align-items:center;flex-direction:row;font-size:14px;font-weight:600;background:transparent;border:none;border-radius:0;border-top:1px solid var(--line);padding:16px 0}
+.repo span{font-size:13px;color:var(--grey);font-weight:400}
+.info a:hover span,.info a:hover,summary:hover{color:var(--tone)}
+details{margin:auto 0 12px}
+summary{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:14px;padding:9px 0;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:before{content:'+';color:var(--tone);font:20px/1 monospace}
+details[open] summary:before{content:'−'}
+.cards details p{font-size:14px;margin:4px 0 10px}
+:is(summary,a,button):focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+@media(min-width:761px) and (max-width:1080px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.info{padding:20px 17px 0}.role{font-size:clamp(12px,3.64vw,16px)}.actions{flex-wrap:wrap}}
+@media(prefers-reduced-motion:no-preference){
+.art svg{transition:transform .4s}
+.project:hover svg{transform:scale(1.055)}
+.project:hover .sweep{animation:scan 5s linear infinite}
+@keyframes scan{to{transform:rotate(360deg)}}
+}
